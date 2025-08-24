@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUG TELEGRAM AZTRAA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent, 
+                rgba(255, 215, 0, 0.1), 
+                rgba(255, 140, 0, 0.1),
+                transparent
+            );
+            transform: rotate(45deg);
+            z-index: -1;
+            animation: shine 6s infinite;
+        }
+        
+        @keyframes shine {
+            0% {
+                left: -50%;
+            }
+            100% {
+                left: 150%;
+            }
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 1s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            color: #ff9e01;
+            text-shadow: 0 0 15px rgba(255, 158, 1, 0.7);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            color: #ff9e01;
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                text-shadow: 0 0 5px rgba(255, 158, 1, 0.7);
+            }
+            50% {
+                transform: scale(1.05);
+                text-shadow: 0 0 20px rgba(255, 158, 1, 1);
+            }
+            100% {
+                transform: scale(1);
+                text-shadow: 0 0 5px rgba(255, 158, 1, 0.7);
+            }
+        }
+        
+        .description {
+            font-size: 1rem;
+            color: #e6e6e6;
+            margin-bottom: 20px;
+        }
+        
+        .form-container {
+            background: rgba(0, 0, 0, 0.25);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            animation: slideUp 1s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #ff9e01;
+            font-size: 0.9rem;
+        }
+        
+        input {
+            width: 100%;
+            padding: 14px 15px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 158, 1, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        button {
+            background: linear-gradient(135deg, #ff9e01, #ff6b00);
+            color: #1a1a2e;
+            border: none;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            width: 100%;
+            box-shadow: 0 5px 15px rgba(255, 158, 1, 0.4);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        button:hover {
+            background: linear-gradient(135deg, #ffaa2b, #ff8230);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 158, 1, 0.6);
+        }
+        
+        button:active {
+            transform: translateY(1px);
+        }
+        
+        .response {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+            animation: popIn 0.5s ease;
+        }
+        
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .success {
+            background: rgba(46, 204, 113, 0.2);
+            color: #2ecc71;
+            display: block;
+            border: 1px solid rgba(46, 204, 113, 0.3);
+        }
+        
+        .error {
+            background: rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+            display: block;
+            border: 1px solid rgba(231, 76, 60, 0.3);
+        }
+        
+        .progress-container {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+            display: none;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(135deg, #ff9e01, #ff6b00);
+            border-radius: 4px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+            color: #aaa;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+        
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            background: rgba(255, 158, 1, 0.5);
+            border-radius: 50%;
+            animation: floatParticle 15s infinite linear;
+        }
+        
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100%) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100%) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        .back-button {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .back-button i {
+            margin-right: 8px;
+        }
+        
+        .speed-control {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            width: 100%;
+        }
+        
+        .speed-control label {
+            margin: 0 15px 0 0;
+            color: #ff9e01;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        
+        .speed-control input {
+            flex: 1;
+            margin: 0;
+            width: 100%;
+        }
+        
+        .speed-value {
+            margin-left: 10px;
+            color: #ff9e01;
+            font-weight: bold;
+            min-width: 30px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .speed-options {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            width: 100%;
+        }
+
+        .speed-option {
+            font-size: 0.8rem;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container floating">
+        <!-- Halaman Login -->
+        <div class="page active" id="loginPage">
+            <header>
+                <div class="logo">
+                    <i class="fab fa-telegram-plane"></i>
+                </div>
+                <h1>BUG TELEGRAM AZTRAA</h1>
+                <p class="description">Login untuk mengirim pesan</p>
+            </header>
+            
+            <div class="form-container">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Masukkan username">
+                </div>
+                
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Masukkan password">
+                </div>
+                
+                <button id="loginButton">
+                    <i class="fas fa-sign-in-alt"></i> LOGIN
+                </button>
+                
+                <div id="loginResponse" class="response"></div>
+            </div>
+            
+            <footer>
+                <p>© 2023 BUG TELEGRAM AZTRAA | Login diperlukan</p>
+            </footer>
+        </div>
+        
+        <!-- Halaman Utama -->
+        <div class="page" id="mainPage">
+            <div class="back-button" id="backButton">
+                <i class="fas fa-arrow-left"></i> Kembali
+            </div>
+            
+            <header>
+                <div class="logo">
+                    <i class="fab fa-telegram-plane"></i>
+                </div>
+                <h1>BUG TELEGRAM AZTRAA</h1>
+                <p class="description">Kirim pesan ke ID Telegram tujuan</p>
+            </header>
+            
+            <div class="form-container">
+                <div class="input-group">
+                    <label for="telegramId">ID Telegram Tujuan</label>
+                    <input type="text" id="telegramId" placeholder="Masukkan ID Telegram tujuan">
+                </div>
+                
+                <div class="input-group">
+                    <label for="botToken">Token Bot Telegram</label>
+                    <input type="text" id="botToken" placeholder="Masukkan token bot Telegram">
+                </div>
+                
+                <div class="input-group">
+                    <label for="messageCount">Jumlah Pesan</label>
+                    <input type="number" id="messageCount" placeholder="Masukkan jumlah pesan" value="10" min="1" max="1000">
+                </div>
+                
+                <div class="speed-control">
+                    <label for="speed">Kecepatan:</label>
+                    <input type="range" id="speed" min="10" max="100" step="10" value="50">
+                    <span class="speed-value" id="speedValue">50</span>
+                </div>
+                <div class="speed-options">
+                    <span class="speed-option">Lambat</span>
+                    <span class="speed-option">Sedang</span>
+                    <span class="speed-option">Cepat</span>
+                </div>
+                
+                <button id="sendButton">
+                    <i class="fab fa-telegram-plane"></i> KIRIM PESAN
+                </button>
+                
+                <div class="progress-container" id="progressContainer">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                
+                <div id="response" class="response"></div>
+            </div>
+            
+            <footer>
+                <p>© 2023 BUG TELEGRAM AZTRAA | Kirim pesan cepat ke Telegram</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Buat partikel background
+            createParticles();
+            
+            // Elemen halaman
+            const loginPage = document.getElementById('loginPage');
+            const mainPage = document.getElementById('mainPage');
+            
+            // Elemen login
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+            const loginButton = document.getElementById('loginButton');
+            const loginResponse = document.getElementById('loginResponse');
+            
+            // Elemen utama
+            const telegramIdInput = document.getElementById('telegramId');
+            const botTokenInput = document.getElementById('botToken');
+            const messageCountInput = document.getElementById('messageCount');
+            const sendButton = document.getElementById('sendButton');
+            const responseDiv = document.getElementById('response');
+            const progressContainer = document.getElementById('progressContainer');
+            const progressBar = document.getElementById('progressBar');
+            const backButton = document.getElementById('backButton');
+            const speedControl = document.getElementById('speed');
+            const speedValue = document.getElementById('speedValue');
+            
+            // Konstanta username dan password
+            const CORRECT_USERNAME = "Daniel";
+            const CORRECT_PASSWORD = "Daniel1";
+            
+            // Kecepatan pengiriman (ms)
+            let sendSpeed = 500;
+            
+            // Fungsi untuk membuat partikel latar belakang
+            function createParticles() {
+                const particlesContainer = document.getElementById('particles');
+                const particleCount = 30;
+                
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.classList.add('particle');
+                    
+                    // Ukuran dan posisi acak
+                    const size = Math.random() * 10 + 5;
+                    const posX = Math.random() * 100;
+                    const delay = Math.random() * 15;
+                    
+                    particle.style.width = `${size}px`;
+                    particle.style.height = `${size}px`;
+                    particle.style.left = `${posX}%`;
+                    particle.style.animationDelay = `${delay}s`;
+                    
+                    particlesContainer.appendChild(particle);
+                }
+            }
+            
+            // Update nilai kecepatan
+            speedControl.addEventListener('input', function() {
+                const speed = parseInt(this.value);
+                speedValue.textContent = speed;
+                
+                // Konversi nilai 10-100 ke milliseconds (10 lambat, 50 sedang, 100 cepat)
+                if (speed <= 20) {
+                    sendSpeed = 1000; // Lambat
+                } else if (speed <= 70) {
+                    sendSpeed = 500; // Sedang
+                } else {
+                    sendSpeed = 100; // Cepat
+                }
+            });
+            
+            // Fungsi untuk beralih halaman
+            function switchPage(from, to) {
+                from.classList.remove('active');
+                to.classList.add('active');
+            }
+            
+            // Event listener untuk tombol login
+            loginButton.addEventListener('click', function() {
+                const username = usernameInput.value.trim();
+                const password = passwordInput.value.trim();
+                
+                // Validasi login
+                if (username !== CORRECT_USERNAME || password !== CORRECT_PASSWORD) {
+                    showResponse(loginResponse, 'Username atau password salah!', false);
+                    return;
+                }
+                
+                // Login berhasil, beralih ke halaman utama
+                switchPage(loginPage, mainPage);
+            });
+            
+            // Event listener untuk tombol kembali
+            backButton.addEventListener('click', function() {
+                switchPage(mainPage, loginPage);
+                
+                // Reset form login
+                usernameInput.value = '';
+                passwordInput.value = '';
+                loginResponse.style.display = 'none';
+            });
+            
+            // Fungsi untuk mengirim pesan ke bot Telegram
+            async function sendMessageToBot(telegramId, botToken, messageText) {
+                const apiUrl = `https://api.telegram.org/bot${botToken}/sendMessage`;
+                
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            chat_id: telegramId,
+                            text: messageText,
+                            parse_mode: 'HTML'
+                        })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.ok) {
+                        return { success: true, message: 'Pesan berhasil dikirim!' };
+                    } else {
+                        return { 
+                            success: false, 
+                            message: `Gagal mengirim pesan: ${data.description || 'Unknown error'}` 
+                        };
+                    }
+                } catch (error) {
+                    return { 
+                        success: false, 
+                        message: `Error: ${error.message}` 
+                    };
+                }
+            }
+            
+            // Event listener untuk tombol kirim
+            sendButton.addEventListener('click', async function() {
+                const telegramId = telegramIdInput.value.trim();
+                const botToken = botTokenInput.value.trim();
+                const messageCount = parseInt(messageCountInput.value);
+                
+                if (!telegramId) {
+                    showResponse(responseDiv, 'Masukkan ID Telegram tujuan', false);
+                    return;
+                }
+                
+                if (!botToken) {
+                    showResponse(responseDiv, 'Masukkan token bot Telegram', false);
+                    return;
+                }
+                
+                if (!messageCount || messageCount < 1 || messageCount > 1000) {
+                    showResponse(responseDiv, 'Masukkan jumlah pesan antara 1-1000', false);
+                    return;
+                }
+                
+                // Tampilkan status mengirim
+                sendButton.disabled = true;
+                sendButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> MENGIRIM...';
+                
+                // Tampilkan progress bar
+                progressContainer.style.display = 'block';
+                progressBar.style.width = '0%';
+                
+                let successCount = 0;
+                let failCount = 0;
+                
+                // Kirim pesan secara berulang
+                for (let i = 0; i < messageCount; i++) {
+                    const result = await sendMessageToBot(telegramId, botToken, "?𝐉𝐄𝐌𝐁𝐎𝐓🩸 ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ?𝐀𝐙𝐓𝐑𝐀 𝐊𝐎𝐍𝐓𝐎𝐋𝐎😈
+?𝐉𝐄𝐌𝐁𝐎𝐓🩸 ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ?𝐀𝐙𝐓𝐑𝐀 𝐊𝐎𝐍𝐓𝐎𝐋𝐎😈
+?𝐉𝐄𝐌𝐁𝐎𝐓🩸 ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ?𝐀𝐙𝐓𝐑𝐀 𝐊𝐎𝐍𝐓𝐎𝐋𝐎😈
+?𝐉𝐄𝐌𝐁𝐎𝐓🩸 ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ⃝ˈ?𝐀𝐙𝐓𝐑𝐀 𝐊𝐎𝐍𝐓𝐎𝐋𝐎😈");
+                    
+                    if (result.success) {
+                        successCount++;
+                    } else {
+                        failCount++;
+                        // Jika gagal, tampilkan error dan berhenti
+                        showResponse(responseDiv, `Error: ${result.message}`, false);
+                        break;
+                    }
+                    
+                    // Update progress bar
+                    const progress = ((i + 1) / messageCount) * 100;
+                    progressBar.style.width = `${progress}%`;
+                    
+                    // Beri jeda sesuai kecepatan yang dipilih
+                    await new Promise(resolve => setTimeout(resolve, sendSpeed));
+                }
+                
+                // Tampilkan hasil
+                const resultMessage = `Pengiriman selesai! Berhasil: ${successCount}, Gagal: ${failCount}`;
+                showResponse(responseDiv, resultMessage, failCount === 0);
+                
+                // Reset tombol
+                sendButton.disabled = false;
+                sendButton.innerHTML = '<i class="fab fa-telegram-plane"></i> KIRIM PESAN';
+            });
+            
+            // Fungsi untuk menampilkan response
+            function showResponse(element, message, isSuccess) {
+                element.textContent = message;
+                element.className = 'response ' + (isSuccess ? 'success' : 'error');
+                element.style.display = 'block';
+                
+                // Sembunyikan response setelah 5 detik
+                setTimeout(() => {
+                    element.style.display = 'none';
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>
